@@ -2,7 +2,7 @@
 """Build all glossary views from the single source of truth: data/terms.csv.
 
 Usage:
-    python3 scripts/build.py            # validate and generate all views
+    python3 scripts/build.py            # validate and generate README.md, terms.md, terms.json, llms.txt
     python3 scripts/build.py --check    # validate only, non-zero exit on error
 """
 
@@ -19,6 +19,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 SOURCE = ROOT / "data" / "terms.csv"
 README = ROOT / "README.md"
+TERMS_MD = ROOT / "terms.md"
 TERMS_JSON = ROOT / "terms.json"
 LLMS_TXT = ROOT / "llms.txt"
 
@@ -83,7 +84,7 @@ def md_cell(value: str) -> str:
     return value.replace("|", "\\|").replace("\n", " ").strip()
 
 
-def build_readme(terms: list[dict[str, str]]) -> str:
+def build_terms_md(terms: list[dict[str, str]]) -> str:
     by_cat: dict[str, list[dict[str, str]]] = defaultdict(list)
     for t in terms:
         by_cat[t["category"]].append(t)
@@ -91,9 +92,9 @@ def build_readme(terms: list[dict[str, str]]) -> str:
     lines = [
         "![OSKM](https://img.shields.io/static/v1?label=OSKM&message=%E5%BC%80%E6%BA%90%E7%9F%A5%E8%AF%86%E5%9C%B0%E5%9B%BE&color=blue)",
         "",
-        "# 开源术语表 Glossary of Open Source",
+        "# 开源术语表 · 完整词条",
         "",
-        "OSKM 开源知识地图的中文术语基准库。每条术语给出中文名、英文原词、缩写、简明定义、易混淆关系与**权威出处链接**，供个人学习、组织培训和 AI Agent 引用。",
+        "OSKM 开源知识地图的中文术语基准库。每条术语给出中文名、英文原词、缩写、简明定义、易混淆关系与**权威出处链接**，供个人学习、组织培训和 AI Agent 引用。简短入口见 [README.md](README.md)。",
         "",
         "前往 [OSKM 开源知识地图](https://github.com/OpenSourceKM/oskm) · [组织官网](https://OpenSourceKM.github.io) · [Agent 入口 llms.txt](llms.txt) · [结构化数据 terms.json](terms.json)",
         "",
@@ -101,7 +102,7 @@ def build_readme(terms: list[dict[str, str]]) -> str:
         "",
         "## 单一数据源",
         "",
-        "本仓库以 [`data/terms.csv`](data/terms.csv) 为唯一可编辑数据源；`README.md`、`terms.json`、`llms.txt` 均由 [`scripts/build.py`](scripts/build.py) 自动生成，请勿手工编辑生成物。",
+        "本仓库以 [`data/terms.csv`](data/terms.csv) 为唯一可编辑数据源；`terms.md`、`README.md`、`terms.json`、`llms.txt` 均由 [`scripts/build.py`](scripts/build.py) 自动生成，请勿手工编辑生成物。",
         "",
         "```bash",
         "python3 scripts/build.py        # 校验并重新生成全部视图",
@@ -157,6 +158,41 @@ def build_readme(terms: list[dict[str, str]]) -> str:
     return "\n".join(lines)
 
 
+def build_readme(terms: list[dict[str, str]]) -> str:
+    """简短入口页；完整词条表格、分类导航与贡献流程放在 terms.md。"""
+    reviewed = sum(1 for t in terms if t["status"] == "reviewed")
+    draft = sum(1 for t in terms if t["status"] == "draft")
+    lines = [
+        "![OSKM](https://img.shields.io/static/v1?label=OSKM&message=%E5%BC%80%E6%BA%90%E7%9F%A5%E8%AF%86%E5%9C%B0%E5%9B%BE&color=blue)",
+        "",
+        "# 开源术语表 Glossary of Open Source",
+        "",
+        "> [OSKM 开源知识地图](https://github.com/OpenSourceKM/oskm) 的中文术语基准库：中文名、英文原词、缩写、简明定义、易混淆关系与权威出处，供个人、组织与 AI Agent 引用。",
+        "",
+        f"当前收录 **{len(terms)}** 条术语（已核对权威出处 {reviewed} 条，社区通用待审 {draft} 条），覆盖 {len(CATEGORY_ORDER)} 个分类。",
+        "",
+        "## 快速入口",
+        "",
+        "- [完整词条 terms.md](terms.md) — 全部分类表格、字段说明、其他术语表与参与完善流程。",
+        "- [terms.json](terms.json) — 机器可读完整数据。",
+        "- [llms.txt](llms.txt) — 面向大语言模型与 AI Agent 的精简索引。",
+        "- [data/terms.csv](data/terms.csv) — 唯一可编辑数据源。",
+        "- [LICENSE](LICENSE) — CC BY-SA 4.0 许可全文。",
+        "",
+        "## 维护方式",
+        "",
+        "仅编辑 `data/terms.csv`，运行 `python3 scripts/build.py` 重新生成全部视图；`--check` 校验数据源与生成物一致性。贡献前请阅读 [terms.md 的字段说明与参与完善流程](terms.md#参与完善)。",
+        "",
+        "## License",
+        "",
+        "[CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)；引用时请标注「OSKM 开源术语表」并附对应术语的 `source` 出处，各权威出处以其自身许可为准。",
+        "",
+        "相关入口：[OSKM 知识地图](https://github.com/OpenSourceKM/oskm) · [精选资源列表](https://github.com/OpenSourceKM/list-of-list) · [组织官网](https://OpenSourceKM.github.io) · [Discussions](https://github.com/orgs/OpenSourceKM/discussions)",
+        "",
+    ]
+    return "\n".join(lines)
+
+
 def build_json(terms: list[dict[str, str]]) -> str:
     payload = {
         "name": "OSKM 开源术语表 Glossary of Open Source",
@@ -185,7 +221,7 @@ def build_llms_txt(terms: list[dict[str, str]]) -> str:
         "## 机器可读数据",
         "- 单一数据源（CSV，UTF-8）：https://raw.githubusercontent.com/OpenSourceKM/glossary/main/data/terms.csv",
         "- 完整结构化数据（JSON）：https://raw.githubusercontent.com/OpenSourceKM/glossary/main/terms.json",
-        "- 人类可读表格：https://github.com/OpenSourceKM/glossary#readme",
+        "- 完整词条（Markdown）：https://github.com/OpenSourceKM/glossary/blob/main/terms.md",
         "- 字段：id, zh, en, abbr, category, definition, related, source, source_url, status（reviewed = 已核对权威出处；draft = 社区通用待审）",
         "",
         "## 分类与条目数",
@@ -229,13 +265,24 @@ def main() -> int:
         return 1
 
     print(f"校验通过：{len(terms)} 条术语（reviewed {sum(1 for t in terms if t['status'] == 'reviewed')}，draft {sum(1 for t in terms if t['status'] == 'draft')}）")
+    generated = {
+        README: build_readme(terms),
+        TERMS_MD: build_terms_md(terms),
+        TERMS_JSON: build_json(terms),
+        LLMS_TXT: build_llms_txt(terms),
+    }
+
     if args.check:
+        diffs = [str(p.relative_to(ROOT)) for p, content in generated.items()
+                 if not p.exists() or p.read_text(encoding="utf-8") != content]
+        if diffs:
+            print("生成物与单一数据源不一致，请运行 python3 scripts/build.py：\n  - " + "\n  - ".join(diffs), file=sys.stderr)
+            return 1
+        print(f"生成物均为最新（{len(generated)} 个视图）。")
         return 0
 
-    README.write_text(build_readme(terms), encoding="utf-8")
-    TERMS_JSON.write_text(build_json(terms), encoding="utf-8")
-    LLMS_TXT.write_text(build_llms_txt(terms), encoding="utf-8")
-    for path in (README, TERMS_JSON, LLMS_TXT):
+    for path, content in generated.items():
+        path.write_text(content, encoding="utf-8")
         print(f"已生成 {path.relative_to(ROOT)}")
     return 0
 

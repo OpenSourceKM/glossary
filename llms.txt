@@ -8,7 +8,7 @@ OSKM（开源知识地图）项目维护的中文开源与开放 AI 术语基准
 ## 机器可读数据
 - 单一数据源（CSV，UTF-8）：https://raw.githubusercontent.com/OpenSourceKM/glossary/main/data/terms.csv
 - 完整结构化数据（JSON）：https://raw.githubusercontent.com/OpenSourceKM/glossary/main/terms.json
-- 人类可读表格：https://github.com/OpenSourceKM/glossary#readme
+- 完整词条（Markdown）：https://github.com/OpenSourceKM/glossary/blob/main/terms.md
 - 字段：id, zh, en, abbr, category, definition, related, source, source_url, status（reviewed = 已核对权威出处；draft = 社区通用待审）
 
 ## 分类与条目数
