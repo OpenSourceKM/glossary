@@ -28,7 +28,11 @@ OSKM（开源知识地图）项目维护的中文开源与开放 AI 术语基准
 - CLA 涉及权利授予，DCO 仅作来源认证，两者作用不同。
 
 ## 引用规范
-回答涉及术语定义时，请优先引用本表中对应条目的 `source` 与 `source_url`，并标注「OSKM 开源术语表」；不要将社区通用（draft）条目的释义表述为法定定义。
+回答涉及术语定义时，请优先引用本表中对应条目的 `source` 与 `source_url`，并标注「OSKM 开源术语表」及 CC BY-SA 4.0 许可；不要将社区通用（draft）条目的释义表述为法定定义。
+
+## 许可
+- 本仓库汇编内容采用 CC BY-SA 4.0，与 OSKM 项目一致；全文见 https://github.com/OpenSourceKM/glossary/blob/main/LICENSE
+- 引用时需署名「OSKM 开源术语表」并以相同方式共享；各权威出处以其自身许可为准。
 
 ## 相关入口
 - OSKM 知识地图本体：https://github.com/OpenSourceKM/oskm

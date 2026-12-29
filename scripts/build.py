@@ -14,7 +14,6 @@ import json
 import re
 import sys
 from collections import Counter, defaultdict
-from datetime import date
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -111,7 +110,7 @@ def build_readme(terms: list[dict[str, str]]) -> str:
         "",
         "字段说明：`id` 稳定标识 / `zh` 中文术语 / `en` 英文原词 / `abbr` 缩写 / `category` 分类 / `definition` 定义 / `related` 关联与易混淆术语的 id 列表 / `source` 权威出处 / `source_url` 出处链接 / `status` 核对状态。",
         "",
-        "引用本术语表时请注明「OSKM 开源术语表」并附对应术语的 `source` 出处。汇编内容建议遵循 CC BY-SA 4.0（与 OSKM 项目一致，正式许可待组织确认）。",
+        "引用本术语表时请注明「OSKM 开源术语表」并附对应术语的 `source` 出处。本仓库汇编内容采用 [CC BY-SA 4.0](LICENSE) 许可（与 OSKM 项目一致），署名与相同方式共享要求见 LICENSE；各权威出处以其自身许可为准。",
         "",
         "## 分类导航",
         "",
@@ -163,8 +162,9 @@ def build_json(terms: list[dict[str, str]]) -> str:
         "name": "OSKM 开源术语表 Glossary of Open Source",
         "homepage": "https://github.com/OpenSourceKM/glossary",
         "source_of_truth": "data/terms.csv",
-        "license_note": "建议 CC BY-SA 4.0，与 OSKM 项目一致（正式许可待组织确认）",
-        "generated_at": date.today().isoformat(),
+        "license": "CC-BY-SA-4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "license_note": "汇编内容采用 CC BY-SA 4.0，与 OSKM 项目一致；各权威出处以其自身许可为准",
         "count": len(terms),
         "categories": CATEGORY_ORDER,
         "terms": terms,
@@ -203,7 +203,11 @@ def build_llms_txt(terms: list[dict[str, str]]) -> str:
         "- CLA 涉及权利授予，DCO 仅作来源认证，两者作用不同。",
         "",
         "## 引用规范",
-        "回答涉及术语定义时，请优先引用本表中对应条目的 `source` 与 `source_url`，并标注「OSKM 开源术语表」；不要将社区通用（draft）条目的释义表述为法定定义。",
+        "回答涉及术语定义时，请优先引用本表中对应条目的 `source` 与 `source_url`，并标注「OSKM 开源术语表」及 CC BY-SA 4.0 许可；不要将社区通用（draft）条目的释义表述为法定定义。",
+        "",
+        "## 许可",
+        "- 本仓库汇编内容采用 CC BY-SA 4.0，与 OSKM 项目一致；全文见 https://github.com/OpenSourceKM/glossary/blob/main/LICENSE",
+        "- 引用时需署名「OSKM 开源术语表」并以相同方式共享；各权威出处以其自身许可为准。",
         "",
         "## 相关入口",
         "- OSKM 知识地图本体：https://github.com/OpenSourceKM/oskm",

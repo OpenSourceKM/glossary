@@ -2,8 +2,9 @@
   "name": "OSKM 开源术语表 Glossary of Open Source",
   "homepage": "https://github.com/OpenSourceKM/glossary",
   "source_of_truth": "data/terms.csv",
-  "license_note": "建议 CC BY-SA 4.0，与 OSKM 项目一致（正式许可待组织确认）",
-  "generated_at": "2026-12-29",
+  "license": "CC-BY-SA-4.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "license_note": "汇编内容采用 CC BY-SA 4.0，与 OSKM 项目一致；各权威出处以其自身许可为准",
   "count": 113,
   "categories": [
     "基础概念",

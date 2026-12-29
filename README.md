@@ -19,7 +19,7 @@ python3 scripts/build.py --check # 仅校验
 
 字段说明：`id` 稳定标识 / `zh` 中文术语 / `en` 英文原词 / `abbr` 缩写 / `category` 分类 / `definition` 定义 / `related` 关联与易混淆术语的 id 列表 / `source` 权威出处 / `source_url` 出处链接 / `status` 核对状态。
 
-引用本术语表时请注明「OSKM 开源术语表」并附对应术语的 `source` 出处。汇编内容建议遵循 CC BY-SA 4.0（与 OSKM 项目一致，正式许可待组织确认）。
+引用本术语表时请注明「OSKM 开源术语表」并附对应术语的 `source` 出处。本仓库汇编内容采用 [CC BY-SA 4.0](LICENSE) 许可（与 OSKM 项目一致），署名与相同方式共享要求见 LICENSE；各权威出处以其自身许可为准。
 
 ## 分类导航
 
